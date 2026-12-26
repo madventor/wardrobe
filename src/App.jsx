@@ -1,27 +1,28 @@
-import { useEffect, useState } from 'react'
-import { get, set } from 'idb-keyval'
+import { useState } from 'react'
+import './App.css'
+
+const TABS = ['Wardrobe', 'Cabinet', 'Outfits', 'Settings']
 
 export default function App() {
-  const [url, setUrl] = useState(null)
-
-  const show = (file) => file && setUrl(URL.createObjectURL(file))
-
-  useEffect(() => {
-    get('test-photo').then(show)
-  }, [])
-
-  const pick = async (e) => {
-    const file = e.target.files[0]
-    if (!file) return
-    await set('test-photo', file)
-    show(file)
-  }
+  const [tab, setTab] = useState('Wardrobe')
 
   return (
-    <main>
-      <h1>Photo test</h1>
-      <input type="file" accept="image/*" onChange={pick} />
-      {url && <img src={url} alt="saved" style={{ width: '100%' }} />}
-    </main>
+    <div className="app">
+      <header>
+        <h1>{tab}</h1>
+      </header>
+      <main>Nothing here yet</main>
+      <nav>
+        {TABS.map((t) => (
+          <button
+            key={t}
+            className={t === tab ? 'active' : ''}
+            onClick={() => setTab(t)}
+          >
+            {t}
+          </button>
+        ))}
+      </nav>
+    </div>
   )
 }
