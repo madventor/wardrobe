@@ -1,0 +1,31 @@
+import { get, set } from 'idb-keyval'
+
+export async function loadData() {
+    return (await get('data')) || { version: 1, lastId: 0, items: [] }
+}
+
+async function shrink(file, max = 1200) {
+    const img = await createImageBitmap(file)
+    const scale = Math.min(1, max / Math.max(img.width, img.height))
+    const canvas = document.createElement('canvas')
+    canvas.width = Math.round(img.width * scale)
+    canvas.height = Math.round(img.height * scale)
+    const ctx = canvas.getContext('2d')
+    ctx.fillStyle = '#f5f5f7'
+    ctx.fillRect(0, 0, canvas.width, canvas.height)
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+    return new Promise((done) => canvas.toBlob(done, 'image/jpeg', 0.85))
+}
+
+export async function addPhoto(file) {
+    const data = await loadData()
+    const number = data.lastId + 1
+    const id = 'item_' + String(number).padStart(3, '0')
+    await set(id + '.jpg', await shrink(file))
+    data.lastId = number
+    data.items.push({ id, category: null, tags: {} })
+    await set('data', data)
+    return data
+}
+
+export const getPhoto = (id) => get(id + '.jpg')
