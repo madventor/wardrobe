@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { loadData, addPhoto, getPhoto } from './store'
+import Tag from './Tag'
 
 export default function Cabinet() {
     const [items, setItems] = useState([])
     const [busy, setBusy] = useState('')
+    const [tagging, setTagging] = useState(null)
 
     const refresh = async () => {
         const data = await loadData()
@@ -15,6 +17,7 @@ export default function Cabinet() {
             }))
         )
         setItems(list)
+        return list
     }
 
     useEffect(() => {
@@ -33,6 +36,20 @@ export default function Cabinet() {
         refresh()
     }
 
+    const next = async () => {
+        const list = await refresh()
+        setTagging(list[0]?.id || null)
+    }
+
+    if (tagging) {
+        return (
+            <>
+                <button onClick={() => setTagging(null)}>Cancel</button>
+                <Tag key={tagging} id={tagging} onDone={next} />
+            </>
+        )
+    }
+
     return (
         <>
             <label className="add">
@@ -42,7 +59,7 @@ export default function Cabinet() {
             <p>{items.length} to tag</p>
             <div className="grid">
                 {items.map((i) => (
-                    <img key={i.id} src={i.url} alt={i.id} />
+                    <img key={i.id} src={i.url} alt={i.id} onClick={() => setTagging(i.id)} />
                 ))}
             </div>
         </>

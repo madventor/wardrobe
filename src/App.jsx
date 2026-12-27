@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import Home from './Home'
 import Cabinet from './Cabinet'
+import Category from './Category'
 import { CATEGORIES } from './categories'
 
 const TABS = [
@@ -37,7 +38,13 @@ export default function App() {
             {page && <button onClick={() => setPage(null)}>‹ Back</button>}
             <h1>{title}</h1>
           </header>
-          {page === 'justin' ? <Cabinet /> : <p>Nothing here yet</p>}
+            {page === 'justin' ? (
+              <Cabinet />
+            ) : page ? (
+              <Category category={page} />
+            ) : (
+              <p>Nothing here yet</p>
+            )}
         </>
       )}
 

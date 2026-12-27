@@ -1,4 +1,4 @@
-import { get, set } from 'idb-keyval'
+import { get, set, del } from 'idb-keyval'
 
 export async function loadData() {
     return (await get('data')) || { version: 1, lastId: 0, items: [] }
@@ -29,3 +29,19 @@ export async function addPhoto(file) {
 }
 
 export const getPhoto = (id) => get(id + '.jpg')
+
+export async function tagItem(id, category, tags) {
+    const data = await loadData()
+    const item = data.items.find((i) => i.id === id)
+    if (!item) return
+    item.category = category
+    item.tags = tags
+    await set('data', data)
+}
+
+export async function deleteItem(id) {
+    const data = await loadData()
+    data.items = data.items.filter((i) => i.id !== id)
+    await set('data', data)
+    await del(id + '.jpg')
+}
