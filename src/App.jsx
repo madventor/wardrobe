@@ -4,6 +4,7 @@ import Home from './Home'
 import Cabinet from './Cabinet'
 import Category from './Category'
 import { CATEGORIES } from './categories'
+import Settings from './Settings'
 
 const TABS = [
   { id: 'home', label: 'Home', icon: 'M3 11l9-8 9 8M5 10v11h14V10' },
@@ -42,6 +43,8 @@ export default function App() {
               <Cabinet />
             ) : page ? (
               <Category category={page} />
+            ) : tab === 'settings' ? (
+              <Settings />
             ) : (
               <p>Nothing here yet</p>
             )}
