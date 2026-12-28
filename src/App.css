@@ -1,7 +1,7 @@
 body {
   margin: 0;
   font-family: 'Courier Prime', 'Courier New', monospace;
-  background: #fafaf8;
+  background: white;
   color: #1d1d1f;
 }
 
@@ -79,7 +79,7 @@ svg {
   padding: 26px 0;
   border: 0;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.92);
+  background: transparent;
 }
 
 .tile svg {
@@ -87,6 +87,14 @@ svg {
   height: 56px;
   color: #b5b5ba;
   stroke-width: 1;
+}
+
+.tile img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
 }
 
 .grid img {

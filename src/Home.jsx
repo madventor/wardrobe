@@ -38,14 +38,23 @@ export default function Home({ onJustIn, onOpen }) {
             )}
 
             <div className="tiles">
-                {CATEGORIES.map((c) => (
-                    <button key={c.id} className="tile" onClick={() => onOpen(c.id)}>
-                        <svg viewBox="0 0 24 24">
-                            <path d={c.icon} />
-                        </svg>
-                        {c.name}
-                    </button>
-                ))}
+                {CATEGORIES.map((c) => {
+                    const imgSrc = typeof c.icon === 'object' ? c.icon.src : c.icon
+                    const isSvgPath = typeof imgSrc === 'string' && imgSrc.startsWith('M')
+
+                    return (
+                        <button key={c.id} className="tile" onClick={() => onOpen(c.id)}>
+                            {isSvgPath ? (
+                                <svg viewBox="0 0 24 24">
+                                    <path d={imgSrc} />
+                                </svg>
+                            ) : (
+                                <img src={imgSrc} alt={c.name} />
+                            )}
+                            {c.name}
+                        </button>
+                    )
+                })}
             </div>
         </>
     )

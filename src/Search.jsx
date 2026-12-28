@@ -1,0 +1,65 @@
+import { useEffect, useState } from 'react'
+import { CATEGORIES } from './categories'
+import { loadData, getPhoto } from './store'
+
+export default function Search() {
+    const [items, setItems] = useState([])
+    const [picked, setPicked] = useState({})
+
+    useEffect(() => {
+        loadData().then(async (d) => {
+            const tagged = d.items.filter((i) => i.category)
+            setItems(
+                await Promise.all(
+                    tagged.map(async (i) => ({
+                        id: i.id,
+                        values: { ...i.tags, category: CATEGORIES.find((c) => c.id === i.category).name },
+                        url: URL.createObjectURL(await getPhoto(i.id)),
+                    }))
+                )
+            )
+        })
+    }, [])
+
+    const cat = CATEGORIES.find((c) => c.name === picked.category)
+    const keys = ['category', 'type', 'colour', 'brand', ...Object.keys(cat?.filters || {})]
+
+    const toggle = (key, value) => {
+        const next = key === 'category' ? {} : { ...picked }
+        if (picked[key] === value) delete next[key]
+        else next[key] = value
+        setPicked(next)
+    }
+
+    const results = items.filter((i) =>
+        Object.entries(picked).every(([key, value]) => i.values[key] === value)
+    )
+
+    return (
+        <>
+            {keys.map((key) => {
+                const options = [...new Set(items
+                    .filter((i) => key === 'category' || !cat || i.values.category === cat.name)
+                    .map((i) => i.values[key])
+                    .filter(Boolean))]
+                if (!options.length) return null
+                return (
+                    <div className="chips" key={key}>
+                        <p>{key}</p>
+                        {options.map((o) => (
+                            <button key={o} className={picked[key] === o ? 'on' : ''} onClick={() => toggle(key, o)}>
+                                {o}
+                            </button>
+                        ))}
+                    </div>
+                )
+            })}
+            <p>{results.length} items</p>
+            <div className="grid">
+                {results.map((i) => (
+                    <img key={i.id} src={i.url} alt={i.id} />
+                ))}
+            </div>
+        </>
+    )
+}
