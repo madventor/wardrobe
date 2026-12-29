@@ -3,6 +3,7 @@ import { CATEGORIES, COLOURS } from './categories'
 import { loadData, getPhoto, saveOutfit } from './store'
 
 let draft = [] // keeps the unsaved outfit when you switch tabs
+let draftName = ''
 const find = (id) => CATEGORIES.find((c) => c.id === id)
 const ORDER = ['outerwear', 'tops', 'dresses', 'bottoms', 'shoes', 'bags', 'accessories', 'essentials']
 
@@ -83,6 +84,8 @@ export default function DressMe() {
     const [chosen, setChosen] = useState([])
     const [adding, setAdding] = useState(false)
     const [status, setStatus] = useState('')
+    const [name, setName] = useState(draftName)
+    useEffect(() => { draftName = name }, [name])
 
     useEffect(() => {
         loadData().then(async (d) => setItems(await Promise.all(
@@ -127,7 +130,8 @@ export default function DressMe() {
     }
 
     const save = async () => {
-        await saveOutfit(slots.map(({ category, itemId }) => ({ category, itemId })))
+        await saveOutfit(slots.map(({ category, itemId }) => ({ category, itemId })), name)
+        setName('')
         setSlots([])
         setStatus('Outfit saved')
     }
@@ -141,8 +145,13 @@ export default function DressMe() {
                     onRemove={() => setSlots((all) => all.filter((s) => s.key !== slot.key))} />
             ))}
             <button className="add" onClick={() => setAdding(true)}>+ Add</button>
-            <button className="add" disabled={!slots.some((s) => s.itemId)} onClick={save}>Save outfit</button>
-            <button className="add" onClick={() => setSlots([])}>Reset</button>
+            <div className="tag" style={{ marginBottom: 12 }}>
+                <input placeholder="Name this outfit" value={name}
+                    onChange={(e) => setName(e.target.value)} />
+            </div>
+            <button className="add" disabled={!name.trim() || !slots.some((s) => s.itemId)}
+                onClick={save}>Save outfit</button>
+            <button className="add" onClick={() => { setSlots([]); setName('') }}>Reset</button>
         </>
     )
 }

@@ -7,12 +7,13 @@ export async function makeBackup() {
     const files = { 'data.json': strToU8(JSON.stringify(data)) }
 
     for (const { id } of data.items) {
-        const blob = await get(id + '.jpg')
+        const blob = await get(id + '.jpg') // internal name only
         if (!blob) continue
-        files[`photos/${id}.jpg`] = [new Uint8Array(await blob.arrayBuffer()), { level: 0 }]
+        const ext = blob.type === 'image/png' ? 'png' : 'jpg'
+        files[`photos/${id}.${ext}`] = [new Uint8Array(await blob.arrayBuffer()), { level: 0 }]
     }
 
-    const date = new Date().toLocaleDateString('en-CA') // 2026-12-27
+    const date = new Date().toLocaleDateString('en-CA')
     return new File([zipSync(files)], `wardrobe-full-${date}.zip`, {
         type: 'application/zip',
     })
@@ -23,11 +24,14 @@ export async function restoreBackup(file) {
     if (!files['data.json']) throw new Error('This is not a wardrobe backup')
 
     const data = JSON.parse(strFromU8(files['data.json']))
-    const missing = data.items.filter((i) => !files[`photos/${i.id}.jpg`])
+    const png = (id) => files[`photos/${id}.png`]
+    const jpg = (id) => files[`photos/${id}.jpg`]
+    const missing = data.items.filter((i) => !png(i.id) && !jpg(i.id))
     if (missing.length) throw new Error(`${missing.length} photos are missing`)
 
     for (const { id } of data.items) {
-        await set(id + '.jpg', new Blob([files[`photos/${id}.jpg`]], { type: 'image/jpeg' }))
+        const type = png(id) ? 'image/png' : 'image/jpeg'
+        await set(id + '.jpg', new Blob([png(id) || jpg(id)], { type }))
     }
     await set('data', data)
 

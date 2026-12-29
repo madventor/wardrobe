@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { CATEGORIES } from './categories'
-import { loadData, getPhoto, deleteOutfit } from './store'
+import { loadData, getPhoto, deleteOutfit, renameOutfit } from './store'
 
 export default function Outfits() {
     const [outfits, setOutfits] = useState(null)
@@ -20,7 +20,7 @@ export default function Outfits() {
         for (const o of data.outfits || []) {
             const pieces = []
             for (const [n, slot] of o.slots.entries()) pieces.push(await toPiece(slot, n))
-            list.push({ id: o.id, pieces })
+            list.push({ id: o.id, name: o.name || 'Untitled', pieces })
         }
         setOutfits(list.reverse()) // newest first
     }
@@ -47,6 +47,14 @@ export default function Outfits() {
         refresh()
     }
 
+    const rename = async () => {
+        const name = window.prompt('Outfit name', open.name)
+        if (!name) return
+        await renameOutfit(open.id, name)
+        setMenu(false)
+        refresh()
+    }
+
     if (open) {
         return (
             <>
@@ -54,7 +62,13 @@ export default function Outfits() {
                     <button onClick={close}>‹ All outfits</button>
                     <button onClick={() => setMenu(!menu)}>⋯</button>
                 </div>
-                {menu && <button className="add" onClick={remove}>Delete outfit</button>}
+                {menu && (
+                    <>
+                        <button className="add" onClick={rename}>Rename</button>
+                        <button className="add" onClick={remove}>Delete outfit</button>
+                    </>
+                )}
+                <h2>{open.name}</h2>
                 <div className="grid">{open.pieces.map(image)}</div>
             </>
         )
@@ -63,9 +77,12 @@ export default function Outfits() {
     return (
         <div className="grid">
             {outfits.map((o) => (
-                <button key={o.id} className="collage" onClick={() => setOpenId(o.id)}>
-                    {o.pieces.map(image)}
-                </button>
+                <div key={o.id} style={{ textAlign: 'center' }}>
+                    <button className="collage" style={{ width: '100%' }} onClick={() => setOpenId(o.id)}>
+                        {o.pieces.map(image)}
+                    </button>
+                    <p>{o.name}</p>
+                </div>
             ))}
         </div>
     )

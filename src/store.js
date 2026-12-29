@@ -4,16 +4,19 @@ export async function loadData() {
     return (await get('data')) || { version: 1, lastId: 0, items: [] }
 }
 
-async function shrink(file, max = 1200) {
+async function shrink(file, max = 1000) {
     const img = await createImageBitmap(file)
-    const scale = Math.min(1, max / Math.max(img.width, img.height))
+    const long = Math.max(img.width, img.height)
+    const size = Math.min(max, long)
+    const w = Math.round((img.width * size) / long)
+    const h = Math.round((img.height * size) / long)
     const canvas = document.createElement('canvas')
-    canvas.width = Math.round(img.width * scale)
-    canvas.height = Math.round(img.height * scale)
+    canvas.width = size
+    canvas.height = size
     const ctx = canvas.getContext('2d')
-    ctx.fillStyle = '#f5f5f7'
-    ctx.fillRect(0, 0, canvas.width, canvas.height)
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+    ctx.fillStyle = '#fff'
+    ctx.fillRect(0, 0, size, size)
+    ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h)
     return new Promise((done) => canvas.toBlob(done, 'image/jpeg', 0.85))
 }
 
@@ -57,10 +60,19 @@ export async function deleteItem(id) {
     await del(id + '.jpg')
 }
 
-export async function saveOutfit(slots) {
+export async function saveOutfit(slots, name) {
     const data = await loadData()
     data.outfits = data.outfits || []
-    data.outfits.push({ id: 'outfit_' + Date.now(), slots })
+    const label = name?.trim() || 'Look ' + (data.outfits.length + 1)
+    data.outfits.push({ id: 'outfit_' + Date.now(), name: label, slots })
+    await set('data', data)
+}
+
+export async function renameOutfit(id, name) {
+    const data = await loadData()
+    const outfit = (data.outfits || []).find((o) => o.id === id)
+    if (!outfit || !name.trim()) return
+    outfit.name = name.trim()
     await set('data', data)
 }
 
