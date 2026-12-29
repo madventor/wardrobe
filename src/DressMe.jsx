@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CATEGORIES } from './categories'
+import { CATEGORIES, COLOURS } from './categories'
 import { loadData, getPhoto, saveOutfit } from './store'
 
 let draft = [] // keeps the unsaved outfit when you switch tabs
@@ -8,11 +8,13 @@ const ORDER = ['outerwear', 'tops', 'dresses', 'bottoms', 'shoes', 'bags', 'acce
 
 function Row({ slot, items, onChange, onRemove }) {
     const ref = useRef()
+    const [open, setOpen] = useState(false)
     const cat = find(slot.category)
     const mine = items.filter((i) => i.category === cat.id)
     const shown = mine.filter((i) =>
         Object.entries(slot.filters).every(([k, v]) => !v || i.tags[k] === v))
     const cards = [null, ...shown] // null = empty
+    const active = Object.values(slot.filters).some(Boolean)
 
     useEffect(() => {
         const index = cards.findIndex((c) => (c?.id ?? null) === slot.itemId)
@@ -27,23 +29,18 @@ function Row({ slot, items, onChange, onRemove }) {
         if (itemId !== slot.itemId) onChange({ itemId })
     }
 
+    const toggle = (key, value) =>
+        onChange({ filters: { ...slot.filters, [key]: slot.filters[key] === value ? '' : value } })
+
     return (
         <section>
             <div className="row-head">
-                <b>{cat.name}</b>
-                {['type', 'colour', 'brand', ...Object.keys(cat.filters)].map((key) => {
-                    const options = [...new Set(mine.map((i) => i.tags[key]).filter(Boolean))]
-                    if (!options.length) return null
-                    return (
-                        <select key={key} value={slot.filters[key] || ''}
-                            onChange={(e) => onChange({ filters: { ...slot.filters, [key]: e.target.value } })}>
-                            <option value="">{key}</option>
-                            {options.map((o) => <option key={o}>{o}</option>)}
-                        </select>
-                    )
-                })}
+                <button className="name" onClick={() => setOpen(true)}>
+                    {cat.name} ⌄ {active && '•'}
+                </button>
                 <button onClick={onRemove}>✕</button>
             </div>
+
             <div className="swipe" ref={ref} onScroll={scroll}>
                 {cards.map((c) => (
                     <div key={c?.id ?? 'none'}>
@@ -51,6 +48,31 @@ function Row({ slot, items, onChange, onRemove }) {
                     </div>
                 ))}
             </div>
+
+            {open && (
+                <div className="sheet">
+                    <h2>{cat.name}</h2>
+                    {['type', 'colour', 'brand', ...Object.keys(cat.filters)].map((key) => {
+                        const options = [...new Set(mine.map((i) => i.tags[key]).filter(Boolean))]
+                        if (!options.length) return null
+                        return (
+                            <div className="chips" key={key}>
+                                <p>{key}</p>
+                                {options.map((o) => (
+                                    <button key={o} className={slot.filters[key] === o ? 'on' : ''}
+                                        onClick={() => toggle(key, o)}>
+                                        {key === 'colour' && <i style={{ background: COLOURS[o] }} />}
+                                        {o}
+                                    </button>
+                                ))}
+                            </div>
+                        )
+                    })}
+                    <p>{shown.length} items</p>
+                    <button className="add" onClick={() => onChange({ filters: {} })}>Clear</button>
+                    <button className="add" onClick={() => setOpen(false)}>Done</button>
+                </div>
+            )}
         </section>
     )
 }
