@@ -63,3 +63,9 @@ export async function saveOutfit(slots) {
     data.outfits.push({ id: 'outfit_' + Date.now(), slots })
     await set('data', data)
 }
+
+export async function deleteOutfit(id) {
+    const data = await loadData()
+    data.outfits = (data.outfits || []).filter((o) => o.id !== id)
+    await set('data', data)
+}

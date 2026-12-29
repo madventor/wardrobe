@@ -263,3 +263,30 @@ nav button.active {
   background: #fff;
   padding: calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
 }
+
+.collage {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 4px;
+  aspect-ratio: 3 / 4;
+  padding: 8px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.collage img {
+  width: 75%;
+  flex: 1 1 40%;
+  min-height: 0;
+  max-height: 48%;
+  object-fit: contain;
+}
+
+img.none {
+  filter: grayscale(1);
+  opacity: 0.25;
+}
