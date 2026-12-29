@@ -30,10 +30,20 @@ export async function addPhoto(file) {
 
 export const getPhoto = (id) => get(id + '.jpg')
 
+// Empties any outfit slot that used this item
+function clearFromOutfits(data, id) {
+    for (const outfit of data.outfits || []) {
+        for (const slot of outfit.slots) {
+            if (slot.itemId === id) slot.itemId = null
+        }
+    }
+}
+
 export async function tagItem(id, category, tags) {
     const data = await loadData()
     const item = data.items.find((i) => i.id === id)
     if (!item) return
+    if (item.category && item.category !== category) clearFromOutfits(data, id)
     item.category = category
     item.tags = tags
     await set('data', data)
@@ -42,6 +52,14 @@ export async function tagItem(id, category, tags) {
 export async function deleteItem(id) {
     const data = await loadData()
     data.items = data.items.filter((i) => i.id !== id)
+    clearFromOutfits(data, id)
     await set('data', data)
     await del(id + '.jpg')
+}
+
+export async function saveOutfit(slots) {
+    const data = await loadData()
+    data.outfits = data.outfits || []
+    data.outfits.push({ id: 'outfit_' + Date.now(), slots })
+    await set('data', data)
 }

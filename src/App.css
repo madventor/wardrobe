@@ -193,3 +193,57 @@ nav button.active {
 .tag .add:disabled {
   opacity: 0.35;
 }
+
+.row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.row-head b {
+  flex: 1;
+  font-weight: 500;
+}
+
+.row-head select,
+.row-head button {
+  font: inherit;
+  font-size: 16px;
+  border: 0;
+  background: none;
+}
+
+.row-head select {
+  max-width: 110px;
+}
+
+.swipe {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0 20%;
+  scrollbar-width: none;
+}
+
+.swipe div {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+
+.swipe img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+}
+
+.swipe img.none {
+  filter: grayscale(1);
+  opacity: 0.25;
+}
+
+.add:disabled {
+  opacity: 0.35;
+}

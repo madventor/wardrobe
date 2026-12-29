@@ -6,6 +6,7 @@ import Category from './Category'
 import { CATEGORIES } from './categories'
 import Settings from './Settings'
 import Search from './Search'
+import DressMe from './DressMe'
 
 const TABS = [
   { id: 'home', label: 'Home', icon: 'M3 11l9-8 9 8M5 10v11h14V10' },
@@ -46,6 +47,8 @@ export default function App() {
               <Category category={page} />
             ) : tab === 'search' ? (
               <Search />
+            ) : tab === 'dress' ? (
+              <DressMe />
             ) : tab === 'settings' ? (
               <Settings />
             ) : (
