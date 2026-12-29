@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { CATEGORIES } from './categories'
+import { CATEGORIES, COLOURS } from './categories'
 import { loadData, getPhoto } from './store'
 
 export default function Search() {
@@ -48,6 +48,7 @@ export default function Search() {
                         <p>{key}</p>
                         {options.map((o) => (
                             <button key={o} className={picked[key] === o ? 'on' : ''} onClick={() => toggle(key, o)}>
+                                {key === 'colour' && <i style={{ background: COLOURS[o] }} />}
                                 {o}
                             </button>
                         ))}

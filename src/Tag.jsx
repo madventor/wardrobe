@@ -1,14 +1,7 @@
 import { useEffect, useState } from 'react'
-import { CATEGORIES } from './categories'
+import { CATEGORIES, COLOURS } from './categories'
 import { loadData, getPhoto, tagItem } from './store'
 
-// Temporary colours until you send your list
-const COLOURS = {
-    black: '#111', white: '#fff', neutral: '#d8c8ae', blue: '#3b6ea8',
-    green: '#4f7d5a', red: '#b8332f', pink: '#e8a0b4', yellow: '#e6c34a',
-    purple: '#7a5a96', metallic: '#b8b8b8',
-    multi: 'conic-gradient(red, yellow, green, blue, red)',
-}
 
 function Chips({ label, options, value, onChange, dots }) {
     return (

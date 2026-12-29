@@ -68,3 +68,11 @@ export const CATEGORIES = [
         icon: essentialsjpg
     },
 ]
+
+// Temporary colours until you send your list
+export const COLOURS = {
+    black: '#111', white: '#fff', neutral: '#d8c8ae', blue: '#3b6ea8',
+    green: '#4f7d5a', red: '#b8332f', pink: '#e8a0b4', yellow: '#e6c34a',
+    purple: '#7a5a96', metallic: '#b8b8b8',
+    multi: 'conic-gradient(red, yellow, green, blue, red)',
+}
