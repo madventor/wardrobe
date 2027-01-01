@@ -290,3 +290,17 @@ img.none {
   filter: grayscale(1);
   opacity: 0.25;
 }
+
+.home-top {
+  position: relative;
+  justify-content: center;
+}
+
+.home-top h1 {
+  text-align: center;
+}
+
+.home-top .plus {
+  position: absolute;
+  right: 0;
+}

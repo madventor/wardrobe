@@ -12,8 +12,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,jpg,jpeg,ico,woff,woff2}'],
       },
       manifest: {
-        name: 'Wardrobe',
-        short_name: 'Wardrobe',
+        name: 'My Closet',
+        short_name: 'My Closet',
         display: 'standalone',
         background_color: '#ffffff',
         theme_color: '#ffffff',

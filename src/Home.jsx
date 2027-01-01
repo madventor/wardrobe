@@ -12,8 +12,8 @@ export default function Home({ onJustIn, onOpen }) {
 
     return (
         <>
-            <header className="top">
-                <h1>Wardrobe</h1>
+            <header className="top home-top">
+                <h1>My Closet</h1>
                 <button className="plus" onClick={onJustIn}>+</button>
             </header>
 

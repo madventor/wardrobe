@@ -8,13 +8,14 @@ import Settings from './Settings'
 import Search from './Search'
 import DressMe from './DressMe'
 import Outfits from './Outfits'
+import { HouseHeart, ScanSearch, Shirt, Wardrobe, Settings as SettingsIcon } from 'lucide-react'
 
 const TABS = [
-  { id: 'home', label: 'Home', icon: 'M3 11l9-8 9 8M5 10v11h14V10' },
-  { id: 'search', label: 'Search', icon: 'M4 11a7 7 0 1014 0 7 7 0 10-14 0M16 16l5 5' },
-  { id: 'dress', label: 'Dress Me', icon: 'M12 9V8a2.5 2.5 0 10-2.5-2.5M12 9L3 17h18z' },
-  { id: 'outfits', label: 'Outfits', icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' },
-  { id: 'settings', label: 'Settings', icon: 'M4 7h16M4 17h16M9 4v6M15 14v6' },
+  { id: 'home', label: 'Home', Icon: HouseHeart },
+  { id: 'search', label: 'Search', Icon: ScanSearch },
+  { id: 'dress', label: 'Dress Me', Icon: Shirt },
+  { id: 'outfits', label: 'Outfits', Icon: Wardrobe },
+  { id: 'settings', label: 'Settings', Icon: SettingsIcon },
 ]
 
 export default function App() {
@@ -67,9 +68,7 @@ export default function App() {
             className={t.id === tab ? 'active' : ''}
             onClick={() => go(t.id)}
           >
-            <svg viewBox="0 0 24 24">
-              <path d={t.icon} />
-            </svg>
+            <t.Icon />
             {t.label}
           </button>
         ))}
