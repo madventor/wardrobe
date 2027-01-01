@@ -10,7 +10,7 @@ import essentialsjpg from './assets/essentials.jpg';
 export const CATEGORIES = [
     {
         id: 'tops', name: 'Tops',
-        types: ['blouse', 't-shirt', 'shirt', 'knitwear', 'bodysuit'],
+        types: ['blouse', 't-shirt', 'shirt', 'knitwear', 'bodysuit', 'vest'],
         filters: { sleeve: ['tank', 'full', 'half', 'sleeveless'] },
         //icon: 'M8 4L3 7l2 4 2-1v10h10V10l2 1 2-4-5-3c-1 3-7 3-8 0z'
         icon: topsjpg

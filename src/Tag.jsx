@@ -64,8 +64,7 @@ export default function Tag({ id, onDone }) {
                         <>
                             <Chips label="Brand" options={[...new Set([...BRANDS, ...brands])]}
                                 value={tags.brand} onChange={set('brand')} />
-                            <input placeholder="New brand" value={tags.brand || ''}
-                                onChange={(e) => set('brand')(e.target.value)} />
+                            
                         </>
                     )}
                 </>
