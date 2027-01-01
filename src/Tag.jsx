@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { CATEGORIES, COLOURS } from './categories'
+import { CATEGORIES, COLOURS, BRANDS, NO_BRAND } from './categories'
 import { loadData, getPhoto, tagItem } from './store'
 
 
@@ -40,7 +40,7 @@ export default function Tag({ id, onDone }) {
     const ready = cat && tags.colour && (!cat.types.length || tags.type)
 
     const save = async () => {
-        const brand = tags.brand?.trim()
+        const brand = NO_BRAND.includes(cat.id) ? undefined : tags.brand?.trim()
         await tagItem(id, cat.id, { ...tags, brand })
         onDone()
     }
@@ -60,9 +60,14 @@ export default function Tag({ id, onDone }) {
                     {Object.entries(cat.filters).map(([key, options]) => (
                         <Chips key={key} label={key} options={options} value={tags[key]} onChange={set(key)} />
                     ))}
-                    <Chips label="Brand" options={brands} value={tags.brand} onChange={set('brand')} />
-                    <input placeholder="New brand" value={tags.brand || ''}
-                        onChange={(e) => set('brand')(e.target.value)} />
+                    {!NO_BRAND.includes(cat.id) && (
+                        <>
+                            <Chips label="Brand" options={[...new Set([...BRANDS, ...brands])]}
+                                value={tags.brand} onChange={set('brand')} />
+                            <input placeholder="New brand" value={tags.brand || ''}
+                                onChange={(e) => set('brand')(e.target.value)} />
+                        </>
+                    )}
                 </>
             )}
             <button className="add" disabled={!ready} onClick={save}>Save</button>

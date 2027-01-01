@@ -69,10 +69,23 @@ export const CATEGORIES = [
     },
 ]
 
-// Temporary colours until you send your list
+// Order here = order shown: white, black, grey, cool, warm, multi
 export const COLOURS = {
-    black: '#111', white: '#fff', neutral: '#d8c8ae', blue: '#3b6ea8',
-    green: '#4f7d5a', red: '#b8332f', pink: '#e8a0b4', yellow: '#e6c34a',
-    purple: '#7a5a96', metallic: '#b8b8b8',
+    white: '#ffffff',
+    black: '#111111',
+    grey: '#9a9a9a',
+    blue: '#3b6ea8',
+    green: '#4f7d5a',
+    beige: '#d8c8ae',
+    brown: '#7a5235',
+    yellow: '#e6c34a',
+    orange: '#e0782f',
+    pink: '#e8a0b4',
+    red: '#b8332f',
+    burgundy: '#6d1f2f',
     multi: 'conic-gradient(red, yellow, green, blue, red)',
 }
+
+export const BRANDS = ['Zara', 'H&M', 'American Eagle', 'Cotton Cottage', 'Next', 'Mango', 'Westside']
+
+export const NO_BRAND = ['shoes', 'bags', 'accessories']

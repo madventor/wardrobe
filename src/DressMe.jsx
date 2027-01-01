@@ -55,7 +55,8 @@ function Row({ slot, items, onChange, onRemove }) {
                     <h2>{cat.name}</h2>
                     {['type', 'colour', 'brand', ...Object.keys(cat.filters)].map((key) => {
                         const options = [...new Set(mine.map((i) => i.tags[key]).filter(Boolean))]
-                        if (!options.length) return null
+                        if (key === 'colour') options.sort((a, b) =>
+                            Object.keys(COLOURS).indexOf(a) - Object.keys(COLOURS).indexOf(b))
                         return (
                             <div className="chips" key={key}>
                                 <p>{key}</p>

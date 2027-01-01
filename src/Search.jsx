@@ -42,7 +42,8 @@ export default function Search() {
                     .filter((i) => key === 'category' || !cat || i.values.category === cat.name)
                     .map((i) => i.values[key])
                     .filter(Boolean))]
-                if (!options.length) return null
+                if (key === 'colour') options.sort((a, b) =>
+                    Object.keys(COLOURS).indexOf(a) - Object.keys(COLOURS).indexOf(b))
                 return (
                     <div className="chips" key={key}>
                         <p>{key}</p>

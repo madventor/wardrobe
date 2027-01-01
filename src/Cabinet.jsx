@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { loadData, addPhoto, getPhoto } from './store'
+import { loadData, addPhoto, getPhoto, deleteItem } from './store'
 import Tag from './Tag'
 import { unzipSync } from 'fflate'
 
@@ -7,6 +7,7 @@ export default function Cabinet() {
     const [items, setItems] = useState([])
     const [busy, setBusy] = useState('')
     const [tagging, setTagging] = useState(null)
+    const [menu, setMenu] = useState(false)
 
     const refresh = async () => {
         const data = await loadData()
@@ -71,10 +72,21 @@ export default function Cabinet() {
         setTagging(list[0]?.id || null)
     }
 
+    const remove = async () => {
+        if (!window.confirm('Delete this photo?')) return
+        await deleteItem(tagging)
+        setMenu(false)
+        await next()
+    }
+
     if (tagging) {
         return (
             <>
-                <button onClick={() => setTagging(null)}>Cancel</button>
+                <div className="top">
+                    <button onClick={() => { setTagging(null); setMenu(false) }}>Cancel</button>
+                    <button onClick={() => setMenu(!menu)}>⋯</button>
+                </div>
+                {menu && <button className="add" onClick={remove}>Delete</button>}
                 <Tag key={tagging} id={tagging} onDone={next} />
             </>
         )
