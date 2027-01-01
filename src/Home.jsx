@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { CATEGORIES } from './categories'
 import { loadData } from './store'
+import homeImage from './assets/home.jpg'
 
 export default function Home({ onJustIn, onOpen }) {
     const [waiting, setWaiting] = useState(0)
@@ -16,6 +17,8 @@ export default function Home({ onJustIn, onOpen }) {
                 <h1>My Closet</h1>
                 <button className="plus" onClick={onJustIn}>+</button>
             </header>
+
+            <img className="hero" src={homeImage} alt="" />
 
             {waiting > 0 && (
                 <button className="justin" onClick={onJustIn}>

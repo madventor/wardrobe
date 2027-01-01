@@ -64,12 +64,11 @@ export default function App() {
       <nav>
         {TABS.map((t) => (
           <button
-            key={t.id}
+            key={t.id} aria-label={t.label}
             className={t.id === tab ? 'active' : ''}
             onClick={() => go(t.id)}
           >
-            <t.Icon />
-            {t.label}
+            <t.Icon />            
           </button>
         ))}
       </nav>
