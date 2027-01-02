@@ -79,7 +79,10 @@ export default function Outfits() {
             {outfits.map((o) => (
                 <div key={o.id} style={{ textAlign: 'center' }}>
                     <button className="collage" style={{ width: '100%' }} onClick={() => setOpenId(o.id)}>
-                        {o.pieces.map(image)}
+                        {[0, 1, 2, 3].map((n) => {
+                            const p = [...o.pieces].sort((a, b) => a.empty - b.empty)[n]
+                            return <span key={n} className="cell">{p && image(p)}</span>
+                        })}
                     </button>
                     <p>{o.name}</p>
                 </div>
