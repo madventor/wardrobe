@@ -5,6 +5,7 @@ import { loadData, getPhoto } from './store'
 export default function Search() {
     const [items, setItems] = useState([])
     const [picked, setPicked] = useState({})
+    const [open, setOpen] = useState(null)
 
     useEffect(() => {
         loadData().then(async (d) => {
@@ -59,9 +60,22 @@ export default function Search() {
             <p>{results.length} items</p>
             <div className="grid">
                 {results.map((i) => (
-                    <img key={i.id} src={i.url} alt={i.id} />
+                    <img key={i.id} src={i.url} alt={i.id} onClick={() => setOpen(i)} />
                 ))}
             </div>
+            {open && (
+                <div className="sheet tag">
+                    <div className="top">
+                        <button onClick={() => setOpen(null)}>‹ Back</button>
+                    </div>
+                    <img src={open.url} alt={open.id} />
+                    {Object.entries(open.values)
+                        .filter(([, value]) => value)
+                        .map(([key, value]) => (
+                            <p key={key}>{key}: {value}</p>
+                        ))}
+                </div>
+            )}
         </>
     )
 }
